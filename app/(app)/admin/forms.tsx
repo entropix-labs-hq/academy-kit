@@ -52,7 +52,7 @@ export function VideoForm({ modules }: { modules: { key: string; title: string }
   return (
     <form action={action} className="form">
       <h3>Загрузить или заменить видео</h3>
-      <p className="muted small">Из папки инструмента записи: ссылка на ролик, содержимое chapters.txt и файл субтитров .vtt.</p>
+      <p className="muted small">Ссылка на ролик, содержимое chapters.txt (формат в content/README.md) и файл субтитров .vtt.</p>
       {state.error ? <div className="banner bad" role="alert">{state.error}</div> : null}
       {state.info ? <div className="banner ok" role="status">{state.info}</div> : null}
       <div className="field">

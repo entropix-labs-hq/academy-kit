@@ -29,7 +29,7 @@ export default async function Verify({ params }: PageProps<"/verify/[number]">) 
               <h2>{c.full_name}</h2>
               <p>{KINDS[c.kind] ?? c.kind}</p>
               {c.company_name ? <p className="muted">Компания: {c.company_name}</p> : null}
-              <p className="muted">Выдан {fmtLongDate(new Date(c.issued_at))}. Выдал: {ACADEMY.org}, подпись {ACADEMY.signer}.</p>
+              <p className="muted">Выдан {fmtLongDate(new Date(c.issued_at))} · {ACADEMY.org}, подпись: {ACADEMY.signer}</p>
             </div>
           </>
         ) : c ? (

@@ -36,7 +36,7 @@ export default async function Team() {
       <div className="card table-wrap" style={{ padding: 0 }}>
         <table className="table">
           <thead>
-            <tr><th>Сотрудник</th><th>Трек</th><th style={{ minWidth: 180 }}>Прогресс</th><th>Аттестация</th><th>Сертификат</th></tr>
+            <tr><th>Сотрудник</th><th>Направления</th><th style={{ minWidth: 180 }}>Прогресс</th><th>Аттестация</th><th>Сертификат</th></tr>
           </thead>
           <tbody>
             {(people.data ?? []).map((p) => {
@@ -69,7 +69,7 @@ export default async function Team() {
         {invites.data?.length ? (
           <div className="card table-wrap" style={{ padding: 0, marginTop: 16 }}>
             <table className="table">
-              <thead><tr><th>Ждут первого входа</th><th>Трек</th><th /></tr></thead>
+              <thead><tr><th>Ждут первого входа</th><th>Направление</th><th /></tr></thead>
               <tbody>
                 {invites.data.map((i) => (
                   <tr key={i.email}>

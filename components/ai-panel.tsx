@@ -196,7 +196,7 @@ export function AiProvider({ children, name, chapters: CHAPTER }: { children: Re
                 className="input"
                 rows={1}
                 value={draft}
-                placeholder={`Ваш вопрос о работе в ${ACADEMY.productIn}`}
+                placeholder="Ваш вопрос по курсу"
                 onChange={(e) => setDraft(e.target.value)}
                 onKeyDown={(e) => {
                   if (e.key === "Enter" && !e.shiftKey) {

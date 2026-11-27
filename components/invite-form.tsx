@@ -41,7 +41,7 @@ export function InviteForm(p: { staff: boolean; companies?: { id: string; name: 
           </>
         ) : null}
         <div className="field">
-          <label htmlFor="inv-track">Трек (подсказка, человек сможет сменить)</label>
+          <label htmlFor="inv-track">Направление (подсказка, человек сможет сменить)</label>
           <select className="input" id="inv-track" name="track" defaultValue="">
             <option value="">Выберет сам</option>
             {p.tracks.map((t) => <option key={t.key} value={t.key}>{t.title}</option>)}

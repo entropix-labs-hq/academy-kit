@@ -12,7 +12,7 @@ const GOALS = [
   { v: 5, t: "5 минут", d: "Одна глава в день" },
   { v: 10, t: "10 минут", d: "Две-три главы, курс за неделю" },
   { v: 15, t: "15 минут", d: "Модуль за пару дней" },
-  { v: 20, t: "20 минут", d: "Трек за два-три дня" },
+  { v: 20, t: "20 минут", d: "Курс за два-три дня" },
 ];
 
 export function Onboarding(p: { name: string; company: string; partner: boolean; suggested: string[]; tracks: T[] }) {

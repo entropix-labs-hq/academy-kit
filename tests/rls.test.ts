@@ -27,12 +27,12 @@ beforeAll(async () => {
     insert into public.companies (id, name, is_partner) values ('${C.a}', 'Партнёр А', true), ('${C.b}', 'Клиент Б', false);
     insert into public.invites (email, name, company_id, role, track) values
       ('staff@academy.test', 'Команда', null, 'staff', null),
-      ('admin@a.kz', 'Админ А', '${C.a}', 'company_admin', 'admin'),
-      ('learner@a.kz', 'Сотрудник А', '${C.a}', 'learner', 'agent'),
-      ('learner@b.kz', 'Руководитель Б', '${C.b}', 'learner', 'head');
+      ('admin@a.test', 'Админ А', '${C.a}', 'company_admin', 'admin'),
+      ('learner@a.test', 'Сотрудник А', '${C.a}', 'learner', 'agent'),
+      ('learner@b.test', 'Руководитель Б', '${C.b}', 'learner', 'head');
     insert into auth.users (id, email) values
-      ('${U.staff}', 'staff@academy.test'), ('${U.adminA}', 'Admin@a.kz'), ('${U.learnerA}', 'learner@a.kz'),
-      ('${U.learnerB}', 'learner@b.kz'), ('${U.stranger}', 'stranger@x.kz');
+      ('${U.staff}', 'staff@academy.test'), ('${U.adminA}', 'Admin@a.test'), ('${U.learnerA}', 'learner@a.test'),
+      ('${U.learnerB}', 'learner@b.test'), ('${U.stranger}', 'stranger@x.test');
   `);
   await asService(db, null, async () => {
     await db.exec(`
@@ -125,18 +125,18 @@ describe("профиль", () => {
 
 describe("приглашения", () => {
   it("администратор компании приглашает только учеников в свою компанию", async () => {
-    expect(await affected(U.adminA, `insert into public.invites (email, company_id, role) values ('new@a.kz', $1, 'learner')`, [C.a])).toBe(1);
-    expect(await fails(U.adminA, `insert into public.invites (email, company_id, role) values ('boss@a.kz', $1, 'company_admin')`, [C.a])).toBe(true);
-    expect(await fails(U.adminA, `insert into public.invites (email, company_id, role) values ('spy@b.kz', $1, 'learner')`, [C.b])).toBe(true);
+    expect(await affected(U.adminA, `insert into public.invites (email, company_id, role) values ('new@a.test', $1, 'learner')`, [C.a])).toBe(1);
+    expect(await fails(U.adminA, `insert into public.invites (email, company_id, role) values ('boss@a.test', $1, 'company_admin')`, [C.a])).toBe(true);
+    expect(await fails(U.adminA, `insert into public.invites (email, company_id, role) values ('spy@b.test', $1, 'learner')`, [C.b])).toBe(true);
     const seen = (await sees(U.adminA, "select email from public.invites order by email")).map((r) => r.email);
-    expect(seen).toEqual(["admin@a.kz", "learner@a.kz", "new@a.kz"]);
+    expect(seen).toEqual(["admin@a.test", "learner@a.test", "new@a.test"]);
   });
   it("ученик не приглашает", async () => {
-    expect(await fails(U.learnerA, `insert into public.invites (email, company_id, role) values ('x@a.kz', $1, 'learner')`, [C.a])).toBe(true);
+    expect(await fails(U.learnerA, `insert into public.invites (email, company_id, role) values ('x@a.test', $1, 'learner')`, [C.a])).toBe(true);
   });
   it("команда академии заводит компании и приглашает кого угодно", async () => {
     expect(await affected(U.staff, `insert into public.companies (name) values ('Новый клиент')`)).toBe(1);
-    expect(await affected(U.staff, `insert into public.invites (email, company_id, role) values ('boss@b.kz', $1, 'company_admin')`, [C.b])).toBe(1);
+    expect(await affected(U.staff, `insert into public.invites (email, company_id, role) values ('boss@b.test', $1, 'company_admin')`, [C.b])).toBe(1);
     expect(await fails(U.adminA, `insert into public.companies (name) values ('Своя')`)).toBe(true);
   });
 });

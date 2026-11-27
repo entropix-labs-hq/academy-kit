@@ -31,7 +31,7 @@ export default async function Certificates() {
           return (
             <section key={k} className="card cert-card" aria-labelledby={`c-${k}`}>
               <div className="cert-mini" aria-hidden="true">
-                <svg viewBox="8 8 32 32" width="40" height="40"><path d={MARK} style={{ fill: "var(--hero-accent)" }} /></svg>
+                <svg viewBox="15 12 22 24"><path d={MARK} style={{ fill: "var(--hero-accent)" }} /></svg>
               </div>
               <div className="stack">
                 <span className="label">{k === "main" ? "Основной курс · модуль 1, ваши направления и аттестация" : `${ACADEMY.partner.block} · все главы и тест`}</span>

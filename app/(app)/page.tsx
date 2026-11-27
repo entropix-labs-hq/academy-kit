@@ -194,6 +194,9 @@ function NextCard({ step, s, first }: { step: ReturnType<typeof nextStep>; s: Aw
           {yt ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={yt} alt="" />
+          ) : v?.provider === "file" ? (
+            // Ролик файлом: превью это кадр с начала главы.
+            <video src={`${v.src}#t=${Math.max(0.1, step.resume ? step.at : span?.start ?? 0)}`} muted playsInline preload="metadata" aria-hidden="true" tabIndex={-1} />
           ) : (
             <div className="thumb-empty" style={{ height: "100%" }}>
               {v ? <span><b style={{ color: "var(--hero-accent-ink)", fontSize: 28, fontFamily: "var(--font-display)" }}>{c.code}</b><br />{c.title}</span> : <span>Видео модуля готовится. Памятка уже доступна.</span>}
@@ -211,7 +214,7 @@ function NextCard({ step, s, first }: { step: ReturnType<typeof nextStep>; s: Aw
       ? { label: "Видео направлений просмотрены", h: step.quiz === "main" ? "Пора на аттестацию" : `Пора на тест: ${ACADEMY.partner.block.toLowerCase()}`, p: `${quizInfo[step.quiz].count} вопросов, зачёт от ${quizInfo[step.quiz].pass} верных. После зачёта откроется сертификат.`, href: `/quiz/${step.quiz}`, cta: "Пройти тест" }
       : step.kind === "cert"
         ? { label: "Тест сдан", h: "Сертификат готов к выдаче", p: `Сертификат ${ACADEMY.org} с вашим именем, номером и проверкой подлинности по QR-коду.`, href: "/certificates", cta: "Получить сертификат" }
-        : { label: "Всё пройдено", h: "Трек завершён", p: "Остальные модули доступны по желанию: за них тоже даются опыт и бейджи.", href: "/course", cta: "Все модули" };
+        : { label: "Всё пройдено", h: "Курс пройден", p: "Остальные модули доступны по желанию: за них тоже даются опыт и бейджи.", href: "/course", cta: "Все модули" };
   return (
     <section className="hero-card" data-enter aria-labelledby="next-h">
       <div>

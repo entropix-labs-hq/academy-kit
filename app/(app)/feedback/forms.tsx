@@ -45,8 +45,8 @@ export function FeedbackForms() {
               <div className="choice-grid">
                 {PRIO.map((p) => (
                   <label key={p.v} className="choice" style={{ cursor: "pointer" }}>
-                    <span className="row" style={{ gap: 8 }}>
-                      <input type="radio" name="priority" value={p.v} defaultChecked={p.v === "P3"} />
+                    <span className="row" style={{ gap: 8, flexWrap: "nowrap", alignItems: "flex-start" }}>
+                      <input type="radio" name="priority" value={p.v} defaultChecked={p.v === "P3"} style={{ marginTop: 5, flex: "none" }} />
                       <b>{p.t}</b>
                     </span>
                     <span>{p.d}</span>
